@@ -794,6 +794,7 @@
     gap: 8px;
   }
   .lyrics-scroller {
+    position: relative;
     max-height: 430px;
     overflow-y: auto;
     padding-left: 6px;
@@ -1462,7 +1463,7 @@
               <span class="time-lbl" id="audioTotTime">00:00</span>
             </div>
             <div class="transport-row">
-              <div class="transport-left">
+              <div class="transport-left" dir="ltr">
                 <button type="button" class="a-btn play-main" id="audioPlayBtn" aria-label="پخش یا توقف">
                   <svg id="audioPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </button>
@@ -1738,11 +1739,8 @@ function syncLyricsAtTime(ct) {
 
   let idx = -1;
   for (let i = 0; i < lines.length; i++) {
-    if (ct >= lines[i][0] - 0.12 && ct <= lines[i][1] + 0.25) {
-      idx = i;
-      break;
-    }
-    if (ct >= lines[i][0] - 0.12) idx = i;
+    if (ct + 0.08 >= lines[i][0]) idx = i;
+    else break;
   }
 
   if (idx === state.activeLineIdx) return;
@@ -2061,9 +2059,14 @@ function setSpotifyModal(open) {
   state.modalOpen = open;
   els.spotifyModal.classList.toggle('open', open);
   document.body.style.overflow = open ? 'hidden' : '';
-  if (open && state.activeLineIdx >= 0 && els.spBody.children[state.activeLineIdx]) {
-    els.spBody.children[state.activeLineIdx].classList.add('is-active');
-    els.spBody.children[state.activeLineIdx].scrollIntoView({ behavior: 'instant', block: 'center' });
+  if (open) {
+    const spNodes = els.spBody.children;
+    for (let i = 0; i < spNodes.length; i++) {
+      spNodes[i].classList.toggle('is-active', i === state.activeLineIdx);
+    }
+    if (state.activeLineIdx >= 0 && spNodes[state.activeLineIdx]) {
+      spNodes[state.activeLineIdx].scrollIntoView({ behavior: 'instant', block: 'center' });
+    }
   }
 }
 els.openSpotifyBtn.addEventListener('click', () => setSpotifyModal(true));
