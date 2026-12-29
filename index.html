@@ -570,30 +570,101 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
-  .transport-left {
+  .transport-left, .transport-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .a-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    height: 40px;
-    padding: 0 14px;
+    gap: 5px;
+    height: 38px;
+    padding: 0 12px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
     color: #fff;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    transition: transform 0.18s, background 0.18s;
+    transition: transform 0.18s, background 0.18s, border-color 0.18s, color 0.18s;
+  }
+  .a-btn.sq {
+    width: 38px;
+    padding: 0;
   }
   .a-btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+  .a-btn.is-on {
+    background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(34,211,238,0.2));
+    border-color: rgba(16,185,129,0.65);
+    color: #a7f3d0;
+    box-shadow: 0 0 14px rgba(16,185,129,0.28);
+  }
+  .a-btn.is-one {
+    background: linear-gradient(135deg, rgba(251,191,36,0.3), rgba(244,63,94,0.24));
+    border-color: rgba(251,191,36,0.7);
+    color: #fde68a;
+    box-shadow: 0 0 14px rgba(251,191,36,0.3);
+  }
+  .rep-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #090a10;
+    font-size: 0.62rem;
+    font-weight: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .a-btn.is-one .rep-badge { display: flex; }
+  .vol-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 4px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .vol-range {
+    width: 66px;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.24);
+    outline: none;
+    cursor: pointer;
+  }
+  .vol-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .icon-btn.is-on {
+    background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(34,211,238,0.14));
+    border-color: rgba(16,185,129,0.55);
+    color: #a7f3d0;
+  }
+  .icon-btn.is-one {
+    background: linear-gradient(135deg, rgba(251,191,36,0.24), rgba(244,63,94,0.18));
+    border-color: rgba(251,191,36,0.6);
+    color: #fde68a;
+  }
   .a-btn.play-main {
     width: 48px;
     height: 48px;
@@ -1291,6 +1362,9 @@
     .track-h1 { font-size: 1.04rem; }
     .meta-tags { gap: 6px; margin-top: 6px; }
     .meta-pill { padding: 3px 8px; font-size: 0.72rem; }
+    .vol-range { display: none; }
+    .vol-wrap { padding: 0; background: transparent; border: 0; }
+    .sp-foot { flex-wrap: wrap; gap: 10px; }
     .track-stepper { display: none; }
 
     .action-strip {
@@ -1464,17 +1538,42 @@
             </div>
             <div class="transport-row">
               <div class="transport-left" dir="ltr">
-                <button type="button" class="a-btn play-main" id="audioPlayBtn" aria-label="پخش یا توقف">
+                <button type="button" class="a-btn sq" id="audioShuffleBtn" title="پخش تصادفی (S)" aria-label="پخش تصادفی">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                </button>
+                <button type="button" class="a-btn sq" id="audioPrevBtn" title="ترک قبلی (K)" aria-label="ترک قبلی">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="a-btn" id="audioBackBtn" title="ده ثانیه عقب" aria-label="ده ثانیه عقب">-10s</button>
+                <button type="button" class="a-btn play-main" id="audioPlayBtn" title="پخش / توقف (Space)" aria-label="پخش یا توقف">
                   <svg id="audioPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </button>
-                <button type="button" class="a-btn" id="audioBackBtn" aria-label="ده ثانیه عقب">-10s</button>
-                <button type="button" class="a-btn" id="audioFwdBtn" aria-label="ده ثانیه جلو">+10s</button>
-                <div class="viz-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <button type="button" class="a-btn" id="audioFwdBtn" title="ده ثانیه جلو" aria-label="ده ثانیه جلو">+10s</button>
+                <button type="button" class="a-btn sq" id="audioNextBtn" title="ترک بعدی (J)" aria-label="ترک بعدی">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+                <button type="button" class="a-btn sq" id="audioRepeatBtn" title="تکرار / پخش دوباره (R)" aria-label="تکرار">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  <span class="rep-badge">1</span>
+                </button>
+                <button type="button" class="a-btn sq" id="audioReplayBtn" title="پخش از ابتدا 00:00 (0)" aria-label="پخش از ابتدا">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
               </div>
-              <button type="button" class="a-btn spotify-fs" id="openSpotifyFromAudio">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-                <span>نمای اسپاتیفای تمام‌صفحه</span>
-              </button>
+              <div class="transport-right" dir="ltr">
+                <button type="button" class="a-btn" id="audioSpeedBtn" title="سرعت پخش" aria-label="سرعت پخش">1x</button>
+                <div class="vol-wrap">
+                  <button type="button" class="a-btn sq" id="audioMuteBtn" title="بی‌صدا / باصدا (M)" aria-label="بی‌صدا" style="border:0;background:transparent;">
+                    <svg id="audioVolIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input type="range" id="audioVolRange" class="vol-range" min="0" max="1" step="0.02" value="1" aria-label="میزان صدا"/>
+                </div>
+                <div class="viz-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <button type="button" class="a-btn spotify-fs" id="openSpotifyFromAudio" dir="rtl">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                  <span>نمای اسپاتیفای</span>
+                </button>
+              </div>
             </div>
           </div>
           <audio id="nativeAudioPlayer" preload="metadata"></audio>
@@ -1510,6 +1609,16 @@
           <button type="button" class="icon-btn primary" id="togglePlayBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             <span id="togglePlayText">پخش آنلاین</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="replayActionBtn" title="پخش مجدد از 00:00 (کلید 0)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>پخش از اول</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="repeatActionBtn" title="تغییر حالت تکرار (کلید R)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span id="repeatActionText">تکرار: خاموش</span>
           </button>
 
           <button type="button" class="icon-btn gold-btn" id="openSpotifyBtn">
@@ -1556,7 +1665,7 @@
               <div><strong>متن زنده به سبک اسپاتیفای:</strong> در حین پخش، خط فعلی به‌صورت خودکار <strong>Bold و رنگی</strong> می‌شود و با کلیک روی هر خط می‌توانید مستقیماً به همان لحظه از آهنگ پرش کنید. برای تجربه‌ی سینمایی روی <strong>«متن زنده اسپاتیفای»</strong> بزنید.</div>
             </div>
             <div class="guide-row">
-              <div><strong>میانبرهای کیبورد / تلویزیون:</strong> <strong>Space</strong> پخش/توقف، <strong>J / K</strong> ترک بعدی/قبلی، <strong>L</strong> باز/بسته‌کردن نمای تمام‌صفحه‌ی متن، <strong>Escape</strong> خروج.</div>
+              <div><strong>میانبرهای کیبورد / تلویزیون:</strong> <strong>Space</strong> پخش/توقف، <strong>0</strong> پخش از ابتدا، <strong>R</strong> تغییر حالت تکرار، <strong>S</strong> پخش تصادفی، <strong>M</strong> بی‌صدا، <strong>←/→</strong> جابه‌جایی ۵ ثانیه‌ای، <strong>J / K</strong> ترک بعدی/قبلی، <strong>L</strong> نمای تمام‌صفحه‌ی متن، <strong>Escape</strong> خروج.</div>
             </div>
           </div>
         </div>
@@ -1603,11 +1712,30 @@
       <button type="button" class="a-btn" id="closeSpotifyBtn">بستن ✕</button>
     </div>
     <div class="sp-body" id="spBody"></div>
-    <div class="sp-foot">
-      <button type="button" class="a-btn play-main" id="spPlayBtn" aria-label="پخش یا توقف">
-        <svg id="spPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div class="scrub-row" style="flex:1;max-width:620px;">
+    <div class="sp-foot" dir="ltr">
+      <div class="transport-left">
+        <button type="button" class="a-btn sq" id="spShuffleBtn" title="پخش تصادفی (S)" aria-label="پخش تصادفی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button type="button" class="a-btn sq" id="spPrevBtn" title="ترک قبلی" aria-label="ترک قبلی">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="a-btn sq" id="spReplayBtn" title="پخش از ابتدا" aria-label="پخش از ابتدا">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button type="button" class="a-btn play-main" id="spPlayBtn" aria-label="پخش یا توقف">
+          <svg id="spPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="a-btn sq" id="spNextBtn" title="ترک بعدی" aria-label="ترک بعدی">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button type="button" class="a-btn sq" id="spRepeatBtn" title="تکرار (R)" aria-label="تکرار">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span class="rep-badge">1</span>
+        </button>
+        <button type="button" class="a-btn" id="spSpeedBtn" title="سرعت پخش" aria-label="سرعت پخش">1x</button>
+      </div>
+      <div class="scrub-row" style="flex:1;min-width:220px;max-width:560px;">
         <span class="time-lbl" id="spCurTime">00:00</span>
         <input type="range" id="spScrub" class="scrub-range" min="0" max="100" value="0" step="0.1"/>
         <span class="time-lbl" id="spTotTime">00:00</span>
@@ -1628,8 +1756,14 @@ const state = {
   autoScroll: true,
   manualScrollUntil: 0,
   activeLineIdx: -1,
-  modalOpen: false
+  modalOpen: false,
+  repeatMode: 'off', // 'off' | 'one' | 'all'
+  shuffle: false,
+  playbackRate: 1.0,
+  volume: 1.0,
+  muted: false
 };
+const SPEEDS = [0.75, 1.0, 1.25, 1.5];
 
 const faDigits = (s) => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/\./g, '٫');
 const fmtClock = (sec) => {
@@ -1661,6 +1795,24 @@ const els = {
   audioPlayIcon: document.getElementById('audioPlayIcon'),
   audioBackBtn: document.getElementById('audioBackBtn'),
   audioFwdBtn: document.getElementById('audioFwdBtn'),
+  audioPrevBtn: document.getElementById('audioPrevBtn'),
+  audioNextBtn: document.getElementById('audioNextBtn'),
+  audioShuffleBtn: document.getElementById('audioShuffleBtn'),
+  audioRepeatBtn: document.getElementById('audioRepeatBtn'),
+  audioReplayBtn: document.getElementById('audioReplayBtn'),
+  audioSpeedBtn: document.getElementById('audioSpeedBtn'),
+  audioMuteBtn: document.getElementById('audioMuteBtn'),
+  audioVolIcon: document.getElementById('audioVolIcon'),
+  audioVolRange: document.getElementById('audioVolRange'),
+  replayActionBtn: document.getElementById('replayActionBtn'),
+  repeatActionBtn: document.getElementById('repeatActionBtn'),
+  repeatActionText: document.getElementById('repeatActionText'),
+  spShuffleBtn: document.getElementById('spShuffleBtn'),
+  spPrevBtn: document.getElementById('spPrevBtn'),
+  spNextBtn: document.getElementById('spNextBtn'),
+  spReplayBtn: document.getElementById('spReplayBtn'),
+  spRepeatBtn: document.getElementById('spRepeatBtn'),
+  spSpeedBtn: document.getElementById('spSpeedBtn'),
   audioScrub: document.getElementById('audioScrub'),
   audioCurTime: document.getElementById('audioCurTime'),
   audioTotTime: document.getElementById('audioTotTime'),
@@ -1795,7 +1947,107 @@ function bindMediaSync(media) {
   });
   media.addEventListener('play', () => updatePlayIcons(true));
   media.addEventListener('pause', () => updatePlayIcons(false));
-  media.addEventListener('ended', () => updatePlayIcons(false));
+  media.addEventListener('ended', () => {
+    if (state.repeatMode === 'one') {
+      media.currentTime = 0;
+      const p = media.play();
+      if (p && p.catch) p.catch(() => {});
+      syncLyricsAtTime(0);
+      return;
+    }
+    if (state.shuffle) {
+      const nextIdx = pickRandomIdx();
+      selectTrack(nextIdx, true, true);
+      return;
+    }
+    if (state.repeatMode === 'all' || state.activeIdx < TRACKS.length - 1) {
+      selectTrack(state.activeIdx + 1, true, true);
+      return;
+    }
+    updatePlayIcons(false);
+  });
+}
+
+function pickRandomIdx() {
+  if (TRACKS.length <= 1) return 0;
+  let r = state.activeIdx;
+  while (r === state.activeIdx) r = Math.floor(Math.random() * TRACKS.length);
+  return r;
+}
+
+function applyMediaSettings(media) {
+  if (!media) return;
+  media.playbackRate = state.playbackRate;
+  media.volume = state.volume;
+  media.muted = state.muted;
+}
+
+function updateControlBadges() {
+  const isOne = state.repeatMode === 'one';
+  const isAll = state.repeatMode === 'all';
+  [els.audioRepeatBtn, els.spRepeatBtn].forEach(b => {
+    b.classList.toggle('is-one', isOne);
+    b.classList.toggle('is-on', isAll);
+  });
+  els.repeatActionBtn.classList.toggle('is-one', isOne);
+  els.repeatActionBtn.classList.toggle('is-on', isAll);
+  els.repeatActionText.textContent = isOne ? 'تکرار: همین ترک' : (isAll ? 'تکرار: کل لیست' : 'تکرار: خاموش');
+
+  [els.audioShuffleBtn, els.spShuffleBtn].forEach(b => b.classList.toggle('is-on', state.shuffle));
+
+  const spdTxt = `${state.playbackRate}x`;
+  [els.audioSpeedBtn, els.spSpeedBtn].forEach(b => {
+    b.textContent = spdTxt;
+    b.classList.toggle('is-on', state.playbackRate !== 1.0);
+  });
+
+  const volMuted = state.muted || state.volume === 0;
+  els.audioVolIcon.innerHTML = volMuted
+    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+    : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+  els.audioVolRange.value = state.muted ? 0 : state.volume;
+}
+
+function cycleRepeat() {
+  const order = ['off', 'one', 'all'];
+  state.repeatMode = order[(order.indexOf(state.repeatMode) + 1) % order.length];
+  updateControlBadges();
+  const labels = { off: 'تکرار خاموش شد', one: 'تکرار همین ترک فعال شد', all: 'تکرار کل پلی‌لیست فعال شد' };
+  showToast(labels[state.repeatMode]);
+}
+
+function toggleShuffle() {
+  state.shuffle = !state.shuffle;
+  updateControlBadges();
+  showToast(state.shuffle ? 'پخش تصادفی (Shuffle) روشن شد' : 'پخش تصادفی خاموش شد');
+}
+
+function cycleSpeed() {
+  const next = SPEEDS[(SPEEDS.indexOf(state.playbackRate) + 1) % SPEEDS.length];
+  state.playbackRate = next;
+  applyMediaSettings(getActiveMedia());
+  updateControlBadges();
+  showToast(`سرعت پخش: ${next}x`);
+}
+
+function replayFromStart() {
+  seekToTime(0);
+  showToast('پخش دوباره از ابتدا (00:00)');
+}
+
+function toggleMute() {
+  state.muted = !state.muted;
+  applyMediaSettings(getActiveMedia());
+  updateControlBadges();
+}
+
+function stepTrack(delta) {
+  const wasPlaying = state.isPlaying;
+  if (state.shuffle && delta > 0) {
+    selectTrack(pickRandomIdx(), wasPlaying, true);
+  } else {
+    selectTrack(state.activeIdx + delta, wasPlaying, true);
+  }
 }
 
 bindMediaSync(els.audioPlayer);
@@ -1819,6 +2071,7 @@ function startPlayback(seekSec = null) {
     if (els.audioPlayer.getAttribute('src') !== t.preview) {
       els.audioPlayer.src = t.preview;
     }
+    applyMediaSettings(els.audioPlayer);
     if (seekSec !== null) els.audioPlayer.currentTime = seekSec;
     const p = els.audioPlayer.play();
     if (p && p.catch) p.catch(() => {});
@@ -1838,6 +2091,7 @@ function startPlayback(seekSec = null) {
     vid.preload = 'auto';
     vid.style.cssText = 'position:relative;z-index:3;width:100%;height:100%;object-fit:contain;background:#000;display:block;';
     bindMediaSync(vid);
+    applyMediaSettings(vid);
     els.iframeWrap.appendChild(vid);
   }
   if (seekSec !== null) {
@@ -2079,8 +2333,35 @@ els.autoScrollBtn.addEventListener('click', () => {
   els.autoScrollBtn.textContent = state.autoScroll ? '● همگام‌سازی خودکار' : '○ همگام‌سازی خاموش';
 });
 
-els.prevBtn.addEventListener('click', () => selectTrack(state.activeIdx - 1, false, true));
-els.nextBtn.addEventListener('click', () => selectTrack(state.activeIdx + 1, false, true));
+els.prevBtn.addEventListener('click', () => stepTrack(-1));
+els.nextBtn.addEventListener('click', () => stepTrack(1));
+els.audioPrevBtn.addEventListener('click', () => stepTrack(-1));
+els.audioNextBtn.addEventListener('click', () => stepTrack(1));
+els.spPrevBtn.addEventListener('click', () => stepTrack(-1));
+els.spNextBtn.addEventListener('click', () => stepTrack(1));
+
+els.audioRepeatBtn.addEventListener('click', cycleRepeat);
+els.repeatActionBtn.addEventListener('click', cycleRepeat);
+els.spRepeatBtn.addEventListener('click', cycleRepeat);
+
+els.audioShuffleBtn.addEventListener('click', toggleShuffle);
+els.spShuffleBtn.addEventListener('click', toggleShuffle);
+
+els.audioReplayBtn.addEventListener('click', replayFromStart);
+els.replayActionBtn.addEventListener('click', replayFromStart);
+els.spReplayBtn.addEventListener('click', replayFromStart);
+
+els.audioSpeedBtn.addEventListener('click', cycleSpeed);
+els.spSpeedBtn.addEventListener('click', cycleSpeed);
+
+els.audioMuteBtn.addEventListener('click', toggleMute);
+els.audioVolRange.addEventListener('input', (e) => {
+  state.volume = parseFloat(e.target.value);
+  state.muted = state.volume === 0;
+  applyMediaSettings(getActiveMedia());
+  updateControlBadges();
+});
+updateControlBadges();
 
 els.copyBtn.addEventListener('click', async () => {
   try {
@@ -2123,8 +2404,14 @@ els.mobileSearch.addEventListener('input', (e) => onSearch(e.target.value));
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === ' ') { e.preventDefault(); toggleMainPlayback(); }
-  if (e.key === 'j' || e.key === 'J') selectTrack(state.activeIdx + 1, false, true);
-  if (e.key === 'k' || e.key === 'K') selectTrack(state.activeIdx - 1, false, true);
+  if (e.key === '0') replayFromStart();
+  if (e.key === 'r' || e.key === 'R') cycleRepeat();
+  if (e.key === 's' || e.key === 'S') toggleShuffle();
+  if (e.key === 'm' || e.key === 'M') toggleMute();
+  if (e.key === 'ArrowLeft') { const m = getActiveMedia(); if (m) m.currentTime = Math.max(0, (m.currentTime || 0) - 5); }
+  if (e.key === 'ArrowRight') { const m = getActiveMedia(); if (m) m.currentTime = Math.min(m.duration || TRACKS[state.activeIdx].durSec, (m.currentTime || 0) + 5); }
+  if (e.key === 'j' || e.key === 'J') stepTrack(1);
+  if (e.key === 'k' || e.key === 'K') stepTrack(-1);
   if (e.key === 'l' || e.key === 'L') setSpotifyModal(!state.modalOpen);
   if (e.key === 'Escape') {
     if (state.modalOpen) setSpotifyModal(false);
